@@ -280,7 +280,7 @@ The following findings were documented:
 
 5. **Version Discrepancy:** Two different executable version values were observed: `10.0.26100.9818` and `10.0.26100.9549`.
 
-6. **MITRE ATT&CK Relevance:** The activity was reviewed against MITRE ATT&CK technique T1218.011, System Binary Proxy Execution: Sdbinst.
+6. **MITRE ATT&CK Relevance:** The activity was reviewed against MITRE ATT&CK technique T1546.011, Event Triggered Execution: Application Shimming.
 
 ### 8.2 Analysis
 
