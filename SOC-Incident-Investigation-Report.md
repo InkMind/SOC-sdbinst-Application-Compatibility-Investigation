@@ -511,6 +511,32 @@ However, neither task was established as the direct cause of the repeated `sdbin
 
 The temporal proximity between the last recorded `PcaPatchDbTask` execution and one observed `sdbinst.exe` execution is an observation, not proof of causation.
 
+### 8.7 Unresolved Findings and Evidence Limitations
+
+Despite the additional validation performed, several investigative questions remained unresolved.
+
+**Outstanding Questions**
+
+1. What mechanism triggered the repeated executions of `sdbinst.exe -m -bg`?
+2. What is the intended purpose and origin of the registered custom compatibility database?
+3. Is the custom compatibility database directly associated with the observed process executions?
+4. What explains the difference between the executable's displayed version metadata and its raw version values?
+5. Can additional telemetry establish the exact relationship between Windows maintenance activity and the observed executions?
+
+**Evidence Limitations**
+
+- No direct causal relationship was established between the identified scheduled tasks and the observed process executions.
+- The Task Scheduler Operational event channel was disabled, limiting historical task execution correlation.
+- The queried Windows event logs did not provide direct confirmation of the purpose of the executions.
+- No matching Sysmon file or registry events were identified in the specific time window examined. This does not exclude activity outside the coverage of those events or the configured logging.
+- The origin and intended purpose of the custom compatibility database were not independently verified.
+
+**Analyst Assessment**
+
+The investigation established several indicators consistent with Windows-managed compatibility activity. However, the available evidence did not resolve the execution trigger or establish the relationship between the custom database and the repeated executions.
+
+These limitations justify retaining the classification of **Inconclusive – Further Validation Required**.
+
 ## 9. Incident Classification
 
 ### 9.1 Classification Assessment
