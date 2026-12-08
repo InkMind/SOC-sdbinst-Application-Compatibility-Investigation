@@ -359,3 +359,23 @@ Based on the findings of this investigation, the following recommendations are p
 - Follow documented incident response procedures when additional suspicious indicators are identified.
 
 These recommendations are intended to improve detection quality, strengthen endpoint monitoring, and support evidence-based security investigations.
+
+## 11. Conclusion
+
+This investigation examined a Wazuh security alert involving the Windows executable `sdbinst.exe`, detected under Rule ID 92058.
+
+The investigation involved reviewing the alert context, analysing process lineage, examining available Windows endpoint telemetry, identifying a version discrepancy, and evaluating the activity against the MITRE ATT&CK framework.
+
+The observed process execution chain provided a plausible connection to legitimate Windows service functionality. Additionally, MITRE ATT&CK technique T1218.011 was identified as relevant to the investigation because of the potential misuse of the Sdbinst utility.
+
+However, the available evidence did not establish malicious execution, confirmed malware, or successful endpoint compromise.
+
+The investigation therefore concluded with the classification **Inconclusive – Further Validation Required**.
+
+This investigation demonstrated the importance of examining security alerts beyond their initial detection, correlating endpoint evidence, understanding Windows process behaviour, and making security decisions based on verifiable findings.
+
+The findings and recommendations documented in this report provide a foundation for further validation and continued endpoint security monitoring.
+
+**Investigation Status:** Documentation Completed
+
+**Final Assessment:** Inconclusive – Further Validation Required
