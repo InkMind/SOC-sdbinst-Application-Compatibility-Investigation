@@ -38,7 +38,6 @@ The investigation focused on:
 
 The investigation aimed to produce an evidence-based assessment while distinguishing confirmed observations from assumptions and unresolved investigative questions.
 
-The primary objective of this investigation was to examine a Wazuh security alert involving `sdbinst.exe` and determine whether the observed activity represented legitimate Windows application compatibility functionality or potentially malicious behaviour.
 
 ## 3. Detection Details
 
