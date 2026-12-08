@@ -455,6 +455,62 @@ The investigation confirmed the presence of a registered custom Application Comp
 
 However, identifying a custom database does not establish malicious activity. Further validation would be necessary to determine its origin, intended purpose, and relationship to the repeated process executions.
 
+### 8.6 Scheduled Task Analysis
+
+The Windows Task Scheduler was examined for tasks associated with Application Experience and compatibility database maintenance.
+
+Two relevant scheduled tasks were identified under:
+
+`\Microsoft\Windows\Application Experience\`
+
+#### Task 1: PcaPatchDbTask
+
+| Field | Observed Value |
+|---|---|
+| Task Name | `PcaPatchDbTask` |
+| Description | Updates compatibility database |
+| Action | `rundll32.exe` |
+| Arguments | `%windir%\system32\PcaSvc.dll,PcaPatchSdbTask` |
+| Principal | LocalSystem |
+| State | Ready |
+| Last Run | December 8, 2026, 3:15:56 PM |
+| Last Task Result | `0` |
+
+The task configuration included a time-based trigger with a 12-hour repetition interval and a random delay of up to two hours.
+
+Its last recorded execution occurred approximately two minutes after an observed `sdbinst.exe` execution at 3:13:58 PM.
+
+This timing is noteworthy but does not establish that the scheduled task directly triggered the observed process execution.
+
+#### Task 2: SdbinstMergeDbTask
+
+| Field | Observed Value |
+|---|---|
+| Task Name | `SdbinstMergeDbTask` |
+| Description | Merges shim databases that are pending merge |
+| Action | `sdbinst.exe` |
+| Arguments | `-mm` |
+| Principal | LocalSystem |
+| State | Ready |
+| Last Run | Reported as never run |
+| Last Task Result | `267011` (`0x41303`) |
+
+The configured command line for this task differed from the observed `sdbinst.exe -m -bg` executions.
+
+#### Task Scheduler Logging Limitation
+
+The Task Scheduler Operational event channel was found to be disabled during the investigation.
+
+Consequently, task execution events could not be used to independently correlate the scheduled tasks with the observed process executions.
+
+#### Analyst Assessment
+
+The two scheduled tasks provide useful context about Windows Application Experience and compatibility database maintenance.
+
+However, neither task was established as the direct cause of the repeated `sdbinst.exe -m -bg` executions.
+
+The temporal proximity between the last recorded `PcaPatchDbTask` execution and one observed `sdbinst.exe` execution is an observation, not proof of causation.
+
 ## 9. Incident Classification
 
 ### 9.1 Classification Assessment
