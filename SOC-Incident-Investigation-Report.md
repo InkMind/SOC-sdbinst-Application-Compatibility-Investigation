@@ -231,3 +231,51 @@ However, the presence of `sdbinst.exe` does not independently establish that the
 The investigation did not establish that a malicious compatibility database was installed or that adversarial activity occurred.
 
 ### 7.4 Analyst Assessment
+
+## 8. Findings and Analysis
+
+The investigation examined a Wazuh alert involving `sdbinst.exe`, focusing on its execution context, process lineage, and available endpoint evidence.
+
+### 8.1 Key Findings
+
+The following findings were documented:
+
+1. **Wazuh Detection:** The activity was identified through Wazuh Rule ID 92058.
+
+2. **Process Execution:** The primary executable associated with the alert was `sdbinst.exe`.
+
+3. **Process Lineage:** The observed execution chain included `services.exe`, `svchost.exe` associated with PcaSvc, `sdbinst.exe`, and `conhost.exe`.
+
+4. **Windows Context:** The parent process relationship provided a plausible connection to Windows service activity.
+
+5. **Version Discrepancy:** Two different executable version values were observed: `10.0.26100.9818` and `10.0.26100.9549`.
+
+6. **MITRE ATT&CK Relevance:** The activity was reviewed against MITRE ATT&CK technique T1218.011, System Binary Proxy Execution: Sdbinst.
+
+### 8.2 Analysis
+
+The observed process lineage was consistent with a possible legitimate Windows system operation. However, the presence of a familiar Windows process or service does not independently establish that the activity was benign.
+
+The version discrepancy also remained an unresolved investigative observation.
+
+The available findings did not independently demonstrate malicious execution, compromise, or successful abuse of the Sdbinst utility.
+
+### 8.3 Outstanding Investigative Considerations
+
+The following items should be considered during any additional validation:
+
+- Verify the executable's file location.
+- Validate its digital signature and publisher.
+- Compare its cryptographic hash against trusted references.
+- Examine the command-line arguments used during execution.
+- Investigate any associated compatibility database files.
+- Review surrounding endpoint events for unusual activity.
+- Resolve the discrepancy between the observed version values.
+
+### 8.4 Overall Findings
+
+The investigation established the process execution context and identified a potentially relevant MITRE ATT&CK technique.
+
+However, the available evidence was insufficient to conclusively classify the activity as malicious or definitively benign.
+
+The unresolved observations were retained for further validation rather
