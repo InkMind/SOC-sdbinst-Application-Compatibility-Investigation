@@ -408,6 +408,53 @@ The unresolved observations were retained for further validation rather than tre
 
 The investigation therefore remains classified as **Inconclusive – Further Validation Required**.
 
+### 8.5 Custom Application Compatibility Database Analysis
+
+During the investigation, the Windows Application Compatibility registry configuration was examined to identify registered compatibility databases.
+
+The following registry location was inspected:
+
+`HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\InstalledSDB`
+
+One registered custom compatibility database entry was identified.
+
+**Registry Entry Details**
+
+| Field | Observed Value |
+|---|---|
+| Database GUID | `{22221111-1111-1111-1111-111111111111}` |
+| Database Type | `65536` |
+| Runtime Platform | `6` |
+| Description | Microsoft Windows Application Compatibility Fix Database |
+| Database Path | `C:\WINDOWS\AppPatch\CustomSDB\{22221111-1111-1111-1111-111111111111}.sdb` |
+
+**Database File Metadata**
+
+| Field | Observed Value |
+|---|---|
+| File Size | 3,072 bytes |
+| Creation Time | August 31, 2026, 8:18:58 PM |
+| Last Modified | August 29, 2026, 1:25:02 AM |
+| SHA256 | `5915AA16DF0BFBAA4C1FC9100802AB7E7D66F68A3720ECEC70B17953FD5710EC` |
+
+The database file's access control list identified `NT AUTHORITY\SYSTEM` as its owner. SYSTEM and Administrators had Full Control permissions, while BUILTIN\Users and ALL APPLICATION PACKAGES had Read and Execute permissions.
+
+The first 64 bytes of the file were also inspected. The header contained the recognizable `sdbf` marker associated with the Windows Shim Database file format.
+
+**Additional Observations**
+
+The registry installation timestamp was later than the file's recorded creation and modification timestamps. The reason for this difference could not be established.
+
+The database file's hash, size, and timestamps remained consistent across the checks performed during the investigation.
+
+The database's purpose, origin, and relationship to the observed `sdbinst.exe -m -bg` executions were not established.
+
+**Analyst Assessment**
+
+The investigation confirmed the presence of a registered custom Application Compatibility Database on the endpoint.
+
+However, identifying a custom database does not establish malicious activity. Further validation would be necessary to determine its origin, intended purpose, and relationship to the repeated process executions.
+
 ## 9. Incident Classification
 
 ### 9.1 Classification Assessment
