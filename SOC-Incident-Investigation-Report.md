@@ -200,3 +200,34 @@ The collected evidence provided useful context for understanding the detected pr
 The process lineage suggested a possible relationship with legitimate Windows functionality. Nevertheless, executable authenticity, file integrity, and the version discrepancy must be considered before reaching a definitive conclusion.
 
 The evidence was therefore evaluated cautiously, with no assumption that the activity was malicious or definitively benign.
+
+## 7. MITRE ATT&CK Mapping
+
+MITRE ATT&CK is a knowledge base used by security professionals to understand and classify adversary tactics and techniques.
+
+During this investigation, the observed execution of `sdbinst.exe` was reviewed to determine whether it could be associated with documented adversary techniques.
+
+### 7.1 Potential Technique Association
+
+| Field | Details |
+|---|---|
+| ATT&CK Technique | System Binary Proxy Execution: Sdbinst |
+| Technique ID | T1218.011 |
+| Tactic | Defense Evasion |
+| Associated Binary | `sdbinst.exe` |
+
+### 7.2 Technique Description
+
+MITRE ATT&CK documents how adversaries may abuse the legitimate Windows utility `sdbinst.exe` to execute malicious application compatibility databases.
+
+This technique can allow attackers to leverage a trusted Windows utility to perform activities that may evade security controls.
+
+### 7.3 Investigation Relevance
+
+The detection involving `sdbinst.exe` was relevant to this technique because the executable is documented as a potential method of proxy execution.
+
+However, the presence of `sdbinst.exe` does not independently establish that the technique was used maliciously.
+
+The investigation did not establish that a malicious compatibility database was installed or that adversarial activity occurred.
+
+### 7.4 Analyst Assessment
