@@ -122,19 +122,36 @@ The investigation involved examining endpoint telemetry and process execution in
 
 ### 5.1 Process Execution Evidence
 
-The process execution chain observed during the investigation was:
+Sysmon Event ID 1 (Process Create) was used to investigate the execution of `sdbinst.exe`.
 
-```text
-services.exe
-    |
-svchost.exe (PcaSvc)
-    |
-sdbinst.exe
-    |
-conhost.exe
-```
+A review of the December 8, 2026 process creation events identified eight executions of the executable.
 
-The process lineage provided insight into how the executable was initiated and the surrounding Windows service context.
+All eight executions used the following command line:
+
+`C:\WINDOWS\System32\sdbinst.exe -m -bg`
+
+The executions ran under the `NT AUTHORITY\SYSTEM` account.
+
+#### Repeated Execution Timeline
+
+| Time | Executable | Execution Account |
+|---|---|---|
+| 12:18:15 AM | sdbinst.exe | NT AUTHORITY\SYSTEM |
+| 1:18:16 AM | sdbinst.exe | NT AUTHORITY\SYSTEM |
+| 9:29:50 AM | sdbinst.exe | NT AUTHORITY\SYSTEM |
+| 3:13:58 PM | sdbinst.exe | NT AUTHORITY\SYSTEM |
+| 4:13:58 PM | sdbinst.exe | NT AUTHORITY\SYSTEM |
+| 5:13:59 PM | sdbinst.exe | NT AUTHORITY\SYSTEM |
+| 6:13:59 PM | sdbinst.exe | NT AUTHORITY\SYSTEM |
+| 7:14:00 PM | sdbinst.exe | NT AUTHORITY\SYSTEM |
+
+#### Analyst Observation
+
+The executions displayed a recurring pattern, particularly between 3:13 PM and 7:14 PM.
+
+All observed executions were associated with the `svchost.exe` process hosting the Program Compatibility Assistant Service (PcaSvc).
+
+The repeated execution pattern warranted further investigation. However, execution frequency alone does not establish malicious activity.
 
 ### 5.2 Parent Process Analysis
 
