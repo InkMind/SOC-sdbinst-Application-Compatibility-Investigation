@@ -203,34 +203,49 @@ The evidence was therefore evaluated cautiously, with no assumption that the act
 
 ## 7. MITRE ATT&CK Mapping
 
-MITRE ATT&CK is a knowledge base used by security professionals to understand and classify adversary tactics and techniques.
+MITRE ATT&CK is a globally recognised knowledge base used by cybersecurity professionals to classify adversary tactics and techniques.
 
-During this investigation, the observed execution of `sdbinst.exe` was reviewed to determine whether it could be associated with documented adversary techniques.
+The Wazuh detection involving `sdbinst.exe` was mapped to the MITRE ATT&CK framework to understand its potential relationship with application shimming and Windows persistence mechanisms.
 
-### 7.1 Potential Technique Association
+### 7.1 Technique Identification
 
 | Field | Details |
 |---|---|
-| ATT&CK Technique | System Binary Proxy Execution: Sdbinst |
-| Technique ID | T1218.011 |
-| Tactic | Defense Evasion |
+| ATT&CK Technique | Event Triggered Execution: Application Shimming |
+| Technique ID | T1546.011 |
+| Associated Tactics | Persistence, Privilege Escalation |
 | Associated Binary | `sdbinst.exe` |
+| Wazuh Rule ID | 92058 |
 
 ### 7.2 Technique Description
 
-MITRE ATT&CK documents how adversaries may abuse the legitimate Windows utility `sdbinst.exe` to execute malicious application compatibility databases.
+Application shimming is a Windows compatibility mechanism designed to allow older applications to function correctly on newer operating systems.
 
-This technique can allow attackers to leverage a trusted Windows utility to perform activities that may evade security controls.
+Adversaries may abuse malicious application compatibility databases to establish persistence, elevate privileges, or execute malicious code when affected applications are launched.
+
+The Windows utility `sdbinst.exe` is used to install application compatibility databases.
 
 ### 7.3 Investigation Relevance
 
-The detection involving `sdbinst.exe` was relevant to this technique because the executable is documented as a potential method of proxy execution.
+The Wazuh alert was relevant to MITRE ATT&CK technique T1546.011 because the detection involved the execution of `sdbinst.exe`.
 
-However, the presence of `sdbinst.exe` does not independently establish that the technique was used maliciously.
+The detection alone does not establish that a malicious shim database was installed or that an adversary attempted to establish persistence.
 
-The investigation did not establish that a malicious compatibility database was installed or that adversarial activity occurred.
+Additional investigation of application compatibility databases, relevant registry modifications, executable arguments, and associated endpoint activity would be required to establish malicious application shimming.
 
 ### 7.4 Analyst Assessment
+
+T1546.011 was identified as the relevant MITRE ATT&CK technique for this investigation.
+
+The technique mapping represents the potential security significance of application shimming and does not constitute confirmation of malicious activity.
+
+The available evidence did not establish successful exploitation, malicious persistence, or privilege escalation.
+
+### 7.5 Reference
+
+Official MITRE ATT&CK reference:
+
+https://attack.mitre.org/techniques/T1546/011/
 
 ## 8. Findings and Analysis
 
