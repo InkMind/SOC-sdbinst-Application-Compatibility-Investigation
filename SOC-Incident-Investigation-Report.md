@@ -25,7 +25,6 @@ The objective was to establish the nature of the alert, identify potentially sus
 | Investigation Status | Completed – Documentation Phase |
 
 ### Investigation Objective
-### Investigation Objective
 
 The primary objective of this investigation was to examine a Wazuh security alert involving `sdbinst.exe` and determine whether the observed activity represented legitimate Windows application compatibility functionality or potentially malicious behaviour.
 
