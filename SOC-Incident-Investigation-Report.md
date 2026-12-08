@@ -174,7 +174,46 @@ This discrepancy was recorded as an item requiring further validation.
 
 Different version values may result from differences in the files or metadata examined, but the available information does not establish the cause.
 
-### 5.4 Evidence Assessment
+### 5.4 Executable Authenticity and Integrity Verification
+
+The investigated executable was subjected to digital signature, cryptographic hash, and Windows Resource Protection checks to assess its authenticity and file integrity.
+
+**File location:**
+
+`C:\Windows\System32\sdbinst.exe`
+
+**Authenticode Signature Verification**
+
+PowerShell's `Get-AuthenticodeSignature` command returned:
+
+- Signature Status: `Valid`
+- Publisher: Microsoft Windows
+- Issuer: Microsoft Windows Production PCA 2026 RSA2048-SHA256
+- Thumbprint: `AD714D3C4B2B794A95441375C954130E9109EF4C`
+
+**SHA256 Hash**
+
+`12CD20D87A62F4A8B2D26149A58664EF32581565813CE90D2BE103C27A784930`
+
+The calculated hash matched the SHA256 value recorded in the Sysmon process creation event.
+
+**Windows Resource Protection Verification**
+
+The following command was executed:
+
+` sfc /verifyfile=C:\Windows\System32\sdbinst.exe`
+
+Result:
+
+`Windows Resource Protection did not find any integrity violations.`
+
+**Analyst Assessment**
+
+The executable had a valid Microsoft digital signature, its calculated hash matched the Sysmon-recorded hash, and Windows Resource Protection reported no integrity violations.
+
+These results support the authenticity and integrity of the inspected Windows executable. However, they do not independently establish that every observed execution was benign.
+
+### 5.5 Evidence Assessment
 
 The collected evidence provided useful context for understanding the detected process activity.
 
