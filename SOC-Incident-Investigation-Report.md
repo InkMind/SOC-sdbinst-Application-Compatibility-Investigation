@@ -106,3 +106,52 @@ Information collected from Wazuh and Windows endpoint telemetry was compared to 
 The collected evidence was evaluated to determine whether the alert represented confirmed malicious activity, suspicious behaviour, or potentially legitimate Windows functionality.
 
 The investigation prioritised evidence-based conclusions rather than relying solely on the initial SIEM alert.
+
+## 5. Evidence Analysis
+
+The investigation involved examining endpoint telemetry and process execution information to understand the activity associated with `sdbinst.exe`.
+
+### 5.1 Process Execution Evidence
+
+The process execution chain observed during the investigation was:
+
+```text
+services.exe
+    |
+svchost.exe (PcaSvc)
+    |
+sdbinst.exe
+    |
+conhost.exe
+```
+
+The process lineage provided insight into how the executable was initiated and the surrounding Windows service context.
+
+### 5.2 Parent Process Analysis
+
+The identified parent process was `svchost.exe`, associated with the Program Compatibility Assistant Service (PcaSvc).
+
+This relationship was relevant because Windows uses service-host processes to execute system services.
+
+However, the parent-child relationship alone does not prove that the executable or its execution was legitimate.
+
+### 5.3 Executable Version Discrepancy
+
+During the investigation, two different Windows version values were observed:
+
+| Observed Version | Value |
+|---|---|
+| Version 1 | `10.0.26100.9818` |
+| Version 2 | `10.0.26100.9549` |
+
+This discrepancy was recorded as an item requiring further validation.
+
+Different version values may result from differences in the files or metadata examined, but the available information does not establish the cause.
+
+### 5.4 Evidence Assessment
+
+The collected evidence provided useful context for understanding the detected process activity.
+
+The process lineage suggested a possible relationship with legitimate Windows functionality. Nevertheless, executable authenticity, file integrity, and the version discrepancy must be considered before reaching a definitive conclusion.
+
+The evidence was therefore evaluated cautiously, with no assumption that the activity was malicious or definitively benign.
