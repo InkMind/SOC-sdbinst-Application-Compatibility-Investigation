@@ -313,3 +313,49 @@ The investigation identified process activity requiring security review but did 
 The appropriate classification is **Inconclusive – Further Validation Required**.
 
 The alert should remain documented for follow-up rather than being dismissed as a false positive or escalated as a confirmed compromise without additional evidence.
+
+## 10. Recommendations
+
+Based on the findings of this investigation, the following recommendations are proposed to improve endpoint visibility, validate the observed activity, and support future security monitoring.
+
+### 10.1 Executable Verification
+
+- Verify the file location of `sdbinst.exe`.
+- Validate the executable's digital signature and trusted publisher.
+- Calculate and review its SHA-256 hash against trusted threat intelligence sources.
+- Investigate any unexpected executable modifications.
+
+### 10.2 Process Monitoring
+
+- Continue monitoring process creation events involving `sdbinst.exe`.
+- Review unusual command-line arguments and execution patterns.
+- Monitor parent-child process relationships for unexpected behaviour.
+- Investigate suspicious application compatibility database installation activity.
+
+### 10.3 Endpoint Security Monitoring
+
+- Maintain Windows Sysmon logging for improved process visibility.
+- Ensure relevant Windows event channels are collected by the Wazuh agent.
+- Monitor Windows Defender detections and endpoint security alerts.
+- Review correlated events for additional indicators of suspicious activity.
+
+### 10.4 Version Discrepancy Validation
+
+- Verify the source of both observed executable version values.
+- Determine whether the discrepancy relates to different files, metadata, or system updates.
+- Document the results of any additional validation.
+
+### 10.5 SIEM Detection Improvement
+
+- Review the context and configuration of Wazuh Rule ID 92058.
+- Evaluate whether additional detection logic could improve visibility into suspicious Sdbinst activity.
+- Use process lineage, file reputation, command-line arguments, and related telemetry to support more accurate alert investigations.
+
+### 10.6 General Security Recommendations
+
+- Keep Windows security updates current.
+- Maintain active endpoint protection.
+- Preserve investigation evidence and relevant security logs.
+- Follow documented incident response procedures when additional suspicious indicators are identified.
+
+These recommendations are intended to improve detection quality, strengthen endpoint monitoring, and support evidence-based security investigations.
