@@ -396,7 +396,7 @@ This investigation examined a Wazuh security alert involving the Windows executa
 
 The investigation involved reviewing the alert context, analysing process lineage, examining available Windows endpoint telemetry, identifying a version discrepancy, and evaluating the activity against the MITRE ATT&CK framework.
 
-The observed process execution chain provided a plausible connection to legitimate Windows service functionality. Additionally, MITRE ATT&CK technique T1218.011 was identified as relevant to the investigation because of the potential misuse of the Sdbinst utility.
+The observed process execution chain provided a plausible connection to legitimate Windows service functionality. Additionally, MITRE ATT&CK technique **T1546.011 – Event Triggered Execution: Application Shimming** was identified as relevant to the investigation because of the potential misuse of the Sdbinst utility.
 
 However, the available evidence did not establish malicious execution, confirmed malware, or successful endpoint compromise.
 
