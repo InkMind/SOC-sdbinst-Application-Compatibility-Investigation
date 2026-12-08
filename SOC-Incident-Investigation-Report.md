@@ -266,6 +266,51 @@ The observed process lineage provided a plausible Windows system activity explan
 
 No definitive conclusion about malicious intent was drawn from process lineage alone.
 
+### 6.5 Program Compatibility Assistant Service Validation
+
+The Program Compatibility Assistant Service (`PcaSvc`) was examined to validate its relationship with the observed `sdbinst.exe` executions.
+
+**Service Configuration**
+
+| Field | Observed Value |
+|---|---|
+| Service Name | `PcaSvc` |
+| Display Name | Program Compatibility Assistant Service |
+| State | Running |
+| Startup Type | Automatic |
+| Service Account | LocalSystem |
+| Service Host | `C:\WINDOWS\system32\svchost.exe` |
+
+The service registry configuration identified the following DLL:
+
+`C:\Windows\System32\pcasvc.dll`
+
+**Service DLL Verification**
+
+The PCA service DLL was examined using PowerShell.
+
+- Authenticode signature: `Valid`
+- Publisher: Microsoft Windows
+- SHA256:
+
+`C436DDB722A40B6F6655E34C9501D8F07082B5F7E64697AC676BBF004CA242D8`
+
+Windows Resource Protection was also checked using:
+
+` sfc /verifyfile=C:\Windows\System32\pcasvc.dll`
+
+Result:
+
+`Windows Resource Protection did not find any integrity violations.`
+
+The running service-host process was examined, and `pcasvc.dll` was observed among its loaded modules.
+
+**Analyst Assessment**
+
+The service configuration, loaded DLL, valid Microsoft signature, and integrity verification results support the association of the observed parent process with the Windows Program Compatibility Assistant Service.
+
+These findings provide additional context for the `sdbinst.exe` process lineage but do not independently establish the purpose or trigger of the repeated executions.
+
 
 ## 7. MITRE ATT&CK Mapping
 
