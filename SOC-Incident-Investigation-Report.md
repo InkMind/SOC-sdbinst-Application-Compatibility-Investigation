@@ -148,6 +148,51 @@ This discrepancy was recorded as an item requiring further validation.
 
 Different version values may result from differences in the files or metadata examined, but the available information does not establish the cause.
 
+## 6. Process Lineage Analysis
+
+Process lineage analysis was conducted to understand the execution relationship between the processes associated with the Wazuh detection.
+
+### 6.1 Observed Process Tree
+
+The observed process execution chain was:
+
+```text
+services.exe
+    |
+svchost.exe (PcaSvc)
+    |
+sdbinst.exe
+    |
+conhost.exe
+```
+
+### 6.2 Parent-Child Relationship
+
+The process tree showed the following relationships:
+
+| Process | Investigative Context |
+|---|---|
+| `services.exe` | Windows Service Control Manager process |
+| `svchost.exe` | Windows service-host process |
+| `sdbinst.exe` | Windows Application Compatibility Database Installer utility |
+| `conhost.exe` | Windows Console Host process |
+
+The presence of `svchost.exe` associated with PcaSvc provided context for the execution of `sdbinst.exe`.
+
+### 6.3 Security Significance
+
+Process lineage is an important component of endpoint threat investigation because it helps analysts understand how processes are initiated and whether their execution relationships are expected.
+
+Although the observed process chain may be consistent with legitimate Windows functionality, process relationships alone cannot establish executable authenticity or rule out abuse.
+
+Additional contextual information, including file location, digital signature, hash reputation, command-line arguments, and surrounding event activity, should be considered when validating the process.
+
+### 6.4 Analyst Assessment
+
+The observed process lineage provided a plausible Windows system activity explanation for the execution of `sdbinst.exe`.
+
+No definitive conclusion about malicious intent was drawn from process lineage alone.
+
 ### 5.4 Evidence Assessment
 
 The collected evidence provided useful context for understanding the detected process activity.
