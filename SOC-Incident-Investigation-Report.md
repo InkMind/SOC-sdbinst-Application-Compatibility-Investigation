@@ -308,7 +308,9 @@ The investigation established the process execution context and identified a pot
 
 However, the available evidence was insufficient to conclusively classify the activity as malicious or definitively benign.
 
-The unresolved observations were retained for further validation rather
+The unresolved observations were retained for further validation rather than treated as confirmed indicators of compromise.
+
+The investigation therefore remains classified as **Inconclusive – Further Validation Required**.
 
 ## 9. Incident Classification
 
