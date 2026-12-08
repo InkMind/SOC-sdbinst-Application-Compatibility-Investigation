@@ -62,3 +62,47 @@ The purpose of this investigation was to determine whether the execution of `sdb
 Particular attention was given to the process execution chain, executable legitimacy, associated telemetry, and the contextual information surrounding the Wazuh detection.
 
 The investigation aimed to establish whether the alert indicated malicious behaviour, suspicious activity requiring further monitoring, or legitimate system operations.
+
+## 4. Investigation Methodology
+
+The investigation followed a structured endpoint security analysis process to determine the nature and legitimacy of the detected process activity.
+
+### 4.1 SIEM Alert Review
+
+The investigation began with reviewing the Wazuh security alert associated with Rule ID 92058.
+
+The alert was examined to identify the affected process, detection context, and relevant endpoint information.
+
+### 4.2 Process Lineage Analysis
+
+The process execution chain was examined to understand the relationship between the parent and child processes.
+
+The observed process lineage was:
+
+```text
+services.exe
+    |
+svchost.exe (PcaSvc)
+    |
+sdbinst.exe
+    |
+conhost.exe
+```
+
+This analysis helped establish the execution context of `sdbinst.exe` and identify the processes associated with its execution.
+
+### 4.3 Windows Endpoint Investigation
+
+Windows endpoint telemetry was reviewed to gather additional context surrounding the process execution.
+
+The investigation focused on process activity, available event records, executable information, and supporting system evidence.
+
+### 4.4 Evidence Correlation
+
+Information collected from Wazuh and Windows endpoint telemetry was compared to establish whether the observed activity was consistent with expected system behaviour.
+
+### 4.5 Security Assessment
+
+The collected evidence was evaluated to determine whether the alert represented confirmed malicious activity, suspicious behaviour, or potentially legitimate Windows functionality.
+
+The investigation prioritised evidence-based conclusions rather than relying solely on the initial SIEM alert.
