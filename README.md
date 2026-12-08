@@ -84,15 +84,17 @@ The technique mapping indicates why the activity deserves investigation. It does
 
 ## 8. Final Assessment
 
-**Provisional assessment: Likely legitimate Windows Program Compatibility Assistant activity.**
+**Final Classification: Inconclusive – Further Validation Required.**
 
-The valid Microsoft digital signature, Windows System32 location, consistent parent-process relationship, and available threat-intelligence results support this assessment.
+The investigation identified repeated `sdbinst.exe` executions associated with the Windows Program Compatibility Assistant service.
 
-However, the investigation did not establish the exact trigger for all executions, and the file-version discrepancy remains unresolved.
+The executable's Microsoft Authenticode signature was valid, and Windows integrity checks reported no integrity violations for the inspected executable and service components.
 
-No confirmed malicious behavior was identified in the evidence reviewed.
+However, the exact trigger for the observed executions and the purpose and origin of the registered custom application compatibility database remain unresolved.
 
-The alert should therefore not be treated as an unconditional benign verdict.
+The investigation did not establish confirmed malicious activity or a confirmed endpoint compromise.
+
+The available evidence is insufficient to classify the activity as definitively benign. Further validation is therefore required.
 
 ## 9. Recommended Actions
 
