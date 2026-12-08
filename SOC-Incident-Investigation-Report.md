@@ -279,3 +279,37 @@ The investigation established the process execution context and identified a pot
 However, the available evidence was insufficient to conclusively classify the activity as malicious or definitively benign.
 
 The unresolved observations were retained for further validation rather
+
+## 9. Incident Classification
+
+### 9.1 Classification Assessment
+
+Based on the evidence reviewed during the investigation, the activity associated with `sdbinst.exe` could not be conclusively classified as malicious.
+
+The observed process lineage provided a plausible explanation involving legitimate Windows service functionality. However, the executable version discrepancy and the absence of complete validation prevented a definitive benign classification.
+
+### 9.2 Final Classification
+
+| Classification Field | Assessment |
+|---|---|
+| Detection Source | Wazuh SIEM |
+| Detection Rule | 92058 |
+| Primary Process | `sdbinst.exe` |
+| Confirmed Malware | Not established |
+| Confirmed Compromise | Not established |
+| Malicious Activity | Not confirmed |
+| Investigation Outcome | Inconclusive – Further Validation Required |
+
+### 9.3 Severity Assessment
+
+The Wazuh alert was generated under its configured detection rule. Its alert level should not automatically be interpreted as the confirmed severity of an actual security incident.
+
+The final incident severity remains undetermined because malicious activity and endpoint compromise were not established.
+
+### 9.4 Analyst Conclusion
+
+The investigation identified process activity requiring security review but did not establish sufficient evidence to confirm malicious behaviour.
+
+The appropriate classification is **Inconclusive – Further Validation Required**.
+
+The alert should remain documented for follow-up rather than being dismissed as a false positive or escalated as a confirmed compromise without additional evidence.
