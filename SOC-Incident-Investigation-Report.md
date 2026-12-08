@@ -40,30 +40,6 @@ The investigation aimed to produce an evidence-based assessment while distinguis
 
 The primary objective of this investigation was to examine a Wazuh security alert involving `sdbinst.exe` and determine whether the observed activity represented legitimate Windows application compatibility functionality or potentially malicious behaviour.
 
-The investigation focused on:
-
-- Analysing the process execution chain and parent-child relationships.
-- Examining available Windows endpoint telemetry.
-- Reviewing the executable's contextual information.
-- Investigating the observed executable version discrepancy.
-- Assessing the detection against the MITRE ATT&CK framework.
-- Documenting findings and recommending appropriate security monitoring actions.
-
-The investigation aimed to produce an evidence-based assessment while distinguishing confirmed observations from assumptions and unresolved investigative questions.
-
-The primary objective of this investigation was to examine a Wazuh security alert involving `sdbinst.exe` and determine whether the observed activity represented legitimate Windows application compatibility functionality or potentially malicious behaviour.
-
-The investigation focused on:
-
-- Analysing the process execution chain and parent-child relationships.
-- Examining available Windows endpoint telemetry.
-- Reviewing the executable's contextual information.
-- Investigating the observed executable version discrepancy.
-- Assessing the detection against the MITRE ATT&CK framework.
-- Documenting findings and recommending appropriate security monitoring actions.
-
-The investigation aimed to produce an evidence-based assessment while distinguishing confirmed observations from assumptions and unresolved investigative questions.
-
 ## 3. Detection Details
 
 ### 3.1 Alert Information
