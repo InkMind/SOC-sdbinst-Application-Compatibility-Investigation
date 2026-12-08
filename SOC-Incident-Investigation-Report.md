@@ -70,11 +70,7 @@ The observed process lineage showed `svchost.exe`, associated with the Program C
 This relationship provided useful investigative context but was not sufficient on its own to establish that the activity was legitimate.
 
 Further validation of the executable, its execution context, and supporting telemetry was necessary before reaching a final classification.
-The purpose of this investigation was to determine whether the execution of `sdbinst.exe` represented legitimate Windows functionality or potentially suspicious process activity.
 
-Particular attention was given to the process execution chain, executable legitimacy, associated telemetry, and the contextual information surrounding the Wazuh detection.
-
-The investigation aimed to establish whether the alert indicated malicious behaviour, suspicious activity requiring further monitoring, or legitimate system operations.
 
 ## 4. Investigation Methodology
 
