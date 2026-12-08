@@ -162,6 +162,14 @@ This discrepancy was recorded as an item requiring further validation.
 
 Different version values may result from differences in the files or metadata examined, but the available information does not establish the cause.
 
+### 5.4 Evidence Assessment
+
+The collected evidence provided useful context for understanding the detected process activity.
+
+The process lineage suggested a possible relationship with legitimate Windows functionality. Nevertheless, executable authenticity, file integrity, and the version discrepancy must be considered before reaching a definitive conclusion.
+
+The evidence was therefore evaluated cautiously, with no assumption that the activity was malicious or definitively benign.
+
 ## 6. Process Lineage Analysis
 
 Process lineage analysis was conducted to understand the execution relationship between the processes associated with the Wazuh detection.
@@ -207,13 +215,6 @@ The observed process lineage provided a plausible Windows system activity explan
 
 No definitive conclusion about malicious intent was drawn from process lineage alone.
 
-### 5.4 Evidence Assessment
-
-The collected evidence provided useful context for understanding the detected process activity.
-
-The process lineage suggested a possible relationship with legitimate Windows functionality. Nevertheless, executable authenticity, file integrity, and the version discrepancy must be considered before reaching a definitive conclusion.
-
-The evidence was therefore evaluated cautiously, with no assumption that the activity was malicious or definitively benign.
 
 ## 7. MITRE ATT&CK Mapping
 
