@@ -16,7 +16,7 @@ The objective was to determine whether the observed execution represented suspic
 - **Process Monitoring:** Sysmon
 - **Log Analysis:** Windows Event Viewer
 - **Threat Intelligence:** VirusTotal
-- **Investigation Date:** December 7, 2026
+- **Investigation Period:** December 7–8, 2026
 
 ## 3. Alert Details
 
@@ -55,7 +55,7 @@ The following checks were performed:
 - VirusTotal reported no detections among the engines that completed analysis.
 - The executable was launched under the SYSTEM account.
 - Its parent process was associated with the Windows Program Compatibility Assistant service.
-- Sixteen executions with the same observed command line and parent-process pattern were identified in the reviewed 24-hour period.
+- On December 7, 2026, sixteen executions with the same observed command line and parent-process pattern were identified during the reviewed 24-hour period. A subsequent review of December 8, 2026, identified eight additional executions, documented in the incident investigation report.
 - The process lineage was established as:
 
 `services.exe → svchost.exe (PcaSvc) → sdbinst.exe → conhost.exe`
