@@ -107,14 +107,18 @@ The available evidence is insufficient to classify the activity as definitively 
 
 ## 10. Evidence and Documentation
 
-The repository includes supporting investigation screenshots and the final incident report.
+The repository contains the supporting evidence and final investigation documentation.
 
-Evidence is organized into the following directories:
+### Investigation Report
 
-- `01-Wazuh-Alert/`
-- `02-Investigation-Evidence/`
-- `03-Final-Report/`
+- [View the Markdown Incident Investigation Report](SOC-Incident-Investigation-Report.md)
+- [View the PDF Incident Investigation Report](sdbinst-Incident-Investigation-Report.pdf)
 
+### Supporting Evidence
+
+- [View Investigation Evidence Screenshots](evidence/evidence/)
+
+The evidence directory contains 24 numbered screenshots documenting the Wazuh alert, executable verification, Sysmon process activity, Windows service analysis, scheduled task investigation, and process lineage.
 ## 11. Skills Demonstrated
 
 - SIEM alert triage using Wazuh
