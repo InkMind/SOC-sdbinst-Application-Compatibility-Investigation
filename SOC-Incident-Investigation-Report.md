@@ -582,32 +582,6 @@ Although executable integrity checks and process lineage analysis provided evide
 
 The activity should therefore remain classified as inconclusive rather than being dismissed as a confirmed false positive or escalated as a confirmed compromise without additional evidence.
 
-### 9.2 Final Classification
-
-| Classification Field | Assessment |
-|---|---|
-| Detection Source | Wazuh SIEM |
-| Detection Rule | 92058 |
-| Primary Process | `sdbinst.exe` |
-| Confirmed Malware | Not established |
-| Confirmed Compromise | Not established |
-| Malicious Activity | Not confirmed |
-| Investigation Outcome | Inconclusive – Further Validation Required |
-
-### 9.3 Severity Assessment
-
-The Wazuh alert was generated under its configured detection rule. Its alert level should not automatically be interpreted as the confirmed severity of an actual security incident.
-
-The final incident severity remains undetermined because malicious activity and endpoint compromise were not established.
-
-### 9.4 Analyst Conclusion
-
-The investigation identified process activity requiring security review but did not establish sufficient evidence to confirm malicious behaviour.
-
-The appropriate classification is **Inconclusive – Further Validation Required**.
-
-The alert should remain documented for follow-up rather than being dismissed as a false positive or escalated as a confirmed compromise without additional evidence.
-
 ## 10. Recommendations
 
 Based on the findings of this investigation, the following recommendations are proposed to improve endpoint visibility, validate the observed activity, and support future security monitoring.
